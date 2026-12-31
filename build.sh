@@ -44,5 +44,5 @@ echo "App: $APP"
 mkdir -p Payload "${BITRISE_DEPLOY_DIR:-.}"
 cp -R "$APP" Payload/
 zip -qry Kemet-unsigned.ipa Payload
-cp Kemet-unsigned.ipa "${BITRISE_DEPLOY_DIR:-.}/"
+cp Kemet-unsigned.ipa "${BITRISE_DEPLOY_DIR:-.}/Kemet-unsigned.ipa.zip"
 ls -lh Kemet-unsigned.ipa
