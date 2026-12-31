@@ -33,7 +33,7 @@ if [ -z "$SCHEME" ]; then
   SCHEME=$(basename "$TARGET" | sed 's/\.[^.]*$//')
 fi
 echo "Scheme: $SCHEME"
-xcodebuild build "$TARGET_FLAG" "$TARGET" -scheme "$SCHEME" -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM=""
+xcodebuild build "$TARGET_FLAG" "$TARGET" -scheme "$SCHEME" -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" IPHONEOS_DEPLOYMENT_TARGET=17.0
 APP=$(find build/Build/Products -name '*.app' -print -quit)
 if [ -z "$APP" ]; then
   echo "No .app product found"
